@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Palmeras de Chosica | Muchik Inmobiliaria</title>
+    <!-- Google Fonts para Tipografía Elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0d3c32; /* Verde esmeralda elegante */
+            --accent-color: #d4a373; /* Dorado sofisticado */
+            --highlight-color: #e65f2b; /* Naranja persuasivo para CTAs */
+            --text-dark: #2b2b2b;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--text-light);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #051d18 100%);
+            color: var(--text-light);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-color);
+        }
+
+        .price-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--highlight-color);
+            padding: 15px 25px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .price-badge p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-badge .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--highlight-color);
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Botones / CTA */
+        .btn {
+            display: inline-block;
+            padding: 16px 35px;
+            background-color: var(--highlight-color);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(230, 95, 43, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #cf4f1f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 95, 43, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: none;
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--text-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 30px 20px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--accent-color);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .feature-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* Models Section */
+        .models {
+            padding: 80px 0;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .model-card {
+            background: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .model-info {
+            padding: 30px;
+        }
+
+        .model-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Contact & Form Section */
+        .contact-section {
+            background: linear-gradient(rgba(13, 60, 50, 0.95), rgba(13, 60, 50, 0.95));
+            color: var(--text-light);
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .form-container {
+            background: var(--text-light);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #051d18;
+            color: rgba(255,255,255,0.7);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-grid, .models-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+            .price-badge {
+                border-left: none;
+                border-top: 4px solid var(--highlight-color);
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Barra de Navegación -->
+    <header>
+        <div class="container header-wrap">
+            <div class="logo-placeholder">LAS PALMERAS DE CHOSICA</div>
+            <div>
+                <a href="https://wa.me/51980997406" target="_blank" class="btn" style="padding: 10px 20px; font-size: 0.8rem;">Llamar Ahora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Tu nueva vida comienza <span>aquí</span></h1>
+                <p>Vive en un lugar tranquilo, seguro, moderno y con todo al alcance de tu familia. El proyecto inmobiliario con mayor proyección en La Victoria - Chiclayo.</p>
+                
+                <div class="price-badge">
+                    <p>Casas disponibles desde</p>
+                    <div class="price">S/ 140,000</div>
+                    <p style="color: var(--accent-color); font-weight:600; margin-top:5px;">Cuotas desde S/ 1,200 mensuales*</p>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <a href="#contacto" class="btn">Separar mi Asesoría</a>
+                    <a href="https://wa.me/51980997406" target="_blank" class="btn btn-secondary">Contactar un Asesor</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Se hace uso de la imagen renderizada en alta calidad para promocionar el proyecto -->
+                <img src="palmeras.jpeg" alt="Proyecto Inmobiliario Las Palmeras de Chosica">
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios / Atributos -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Urbanización Moderna y Segura</h2>
+            <p class="section-subtitle">Diseñado con los servicios e infraestructura que tú y tu familia se merecen para disfrutar de una vida plena.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Seguridad 24/7</h3>
+                    <p>Pórtico de ingreso controlado para tu total tranquilidad.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <h3>Servicios Completos</h3>
+                    <p>Conexiones listas de Agua, Luz y Desagüe.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌳</div>
+                    <h3>Áreas Verdes</h3>
+                    <p>Parques temáticos pensados para la recreación familiar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Gran Ubicación</h3>
+                    <p>A media cuadra de la pista. A minutos de Chiclayo y Lima.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modelos de Vivienda -->
+    <section class="models">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Elige tu Nuevo Hogar</h2>
+            <p class="section-subtitle" style="text-align: center;">Contamos con distribuciones inteligentes optimizadas para cada estilo de vida.</p>
+            
+            <div class="models-grid">
+                <!-- Modelo 1 -->
+                <div class="model-card">
+                    <div class="model-info">
+                        <h3>Casa de 1 Piso</h3>
+                        <p>Distribución eficiente en una sola planta. Incluye sala-comedor, cocina, cómodas habitaciones, patio y espacio exclusivo para estacionamiento.</p>
+                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                        <p><strong>Ideal para:</strong> Familias pequeñas o personas mayores que priorizan la accesibilidad.</p>
+                    </div>
+                </div>
+                <!-- Modelo 2 -->
+                <div class="model-card">
+                    <div class="model-info">
+                        <h3>Casa de 2 Pisos</h3>
+                        <p>Mayor amplitud y privacidad. Cuenta con áreas sociales integradas en el primer nivel y dormitorios independientes de excelentes acabados en el segundo piso.</p>
+                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                        <p><strong>Ideal para:</strong> Familias en crecimiento que buscan mayor espacio y confort.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto (Conversión) -->
+    <section id="contacto" class="contact-section">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <h2>¿Listo para dar el gran paso?</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 30px;">Déjanos tus datos ahora mismo. Un asesor inmobiliario exclusivo de <strong>Muchik Inmobiliaria</strong> te brindará toda la información sobre financiamientos y agendará tu visita guiada al proyecto.</p>
+                <p><strong>📍 Ubicación:</strong> Las Palmeras de Chosica – La Victoria, Chiclayo.</p>
+                <p><strong>📞 Central:</strong> 980 997 406</p>
+            </div>
+            
+            <div class="form-container">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo</label>
+                        <input type="text" id="name" name="name" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono / WhatsApp</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Ej. 987654321" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="model">Modelo de Interés</label>
+                        <select id="model" name="model">
+                            <option value="casa-1-piso">Casa de 1 Piso</option>
+                            <option value="casa-2-pisos">Casa de 2 Pisos</option>
+                            <option value="por-definir">Deseo recibir asesoría para decidir</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Enviar Información y Agendar Visita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Muchik Inmobiliaria - Las Palmeras de Chosica. Todos los derechos reservados.</p>
+            <p style="font-size: 0.75rem; margin-top: 10px; color: rgba(255,255,255,0.4);">*Cuota mensual referencial sujeta a previa evaluación crediticia por la entidad bancaria correspondiente.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
